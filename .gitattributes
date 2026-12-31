@@ -1,0 +1,7 @@
+# Keep the wrapper executable on Unix even when the checkout uses CRLF.
+**/mvnw text eol=lf linguist-generated
+**/mvnw.cmd text eol=crlf linguist-generated
+**/.mvn/wrapper/** linguist-generated
+*.jar binary
+*.pdf binary
+Javadocs/** linguist-generated

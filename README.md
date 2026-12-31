@@ -31,6 +31,12 @@ Con una base nueva se espera un único registro tras ambos envíos.
 {"count_mutant_dna":1,"count_human_dna":0,"ratio":0.0}
 ```
 
+## Cómo verificar el resultado
+
+- La [prueba HTTP](Mercadolibre-Challenge/src/test/java/ar/leandro/patterns/ApiFlowTest.java) arranca Spring Boot en un puerto aleatorio. Envía el ejemplo dos veces, comprueba los contadores y verifica que se rechacen campos desconocidos.
+- La [prueba del clasificador](Mercadolibre-Challenge/src/test/java/ar/leandro/patterns/MatrixClassifierTest.java) contrasta 12.000 matrices reproducibles con una referencia independiente. Agrupa celdas por fila, columna y ecuación de diagonal, y busca bloques completos en cada línea.
+- La [prueba de persistencia](Mercadolibre-Challenge/src/test/java/ar/leandro/patterns/DynamoStoreTest.java) usa dos escrituras concurrentes en DynamoDB Local. Se ejecuta en [GitHub Actions](https://github.com/RodriguezLeandro/MercadolibreChallenge/actions/workflows/verify.yml) y se habilita localmente con los comandos de persistencia.
+
 ## Contrato y límites
 
 | Entrada de POST /mutant | Respuesta | Efecto de la primera solicitud |

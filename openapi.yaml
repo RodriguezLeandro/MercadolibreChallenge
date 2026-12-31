@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: Clasificación de matrices
+  version: 2.0.0
+servers:
+  - url: http://localhost:5000
+paths:
+  /mutant:
+    post:
+      summary: Clasificar y contar una matriz una sola vez
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [dna]
+              properties:
+                dna:
+                  description: Las filas deben tener la misma longitud que el número de filas.
+                  type: array
+                  minItems: 1
+                  maxItems: 1024
+                  items:
+                    type: string
+                    pattern: '^[ACGT]{1,1024}$'
+            example: {dna: [AAAA, CCCC, TCTG, GTAC]}
+      responses:
+        '200': {description: Dos o más bloques}
+        '403': {description: Menos de dos bloques}
+        '400': {description: Solicitud inválida}
+        '503': {description: Almacenamiento no disponible}
+  /stats:
+    get:
+      summary: Consultar totales de matrices únicas
+      responses:
+        '200':
+          description: Conteos y razón de mutantes a humanos
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count_mutant_dna, count_human_dna, ratio]
+                properties:
+                  count_mutant_dna: {type: integer, format: int64}
+                  count_human_dna: {type: integer, format: int64}
+                  ratio: {type: number, format: double}
+        '503': {description: Almacenamiento no disponible}

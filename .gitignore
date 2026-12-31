@@ -1,1 +1,7 @@
-.idea/libraries/
+.idea/
+*.iml
+.DS_Store
+Javadocs/
+*.rar
+target/
+.env

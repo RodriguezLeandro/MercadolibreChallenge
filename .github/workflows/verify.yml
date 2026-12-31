@@ -1,0 +1,41 @@
+name: Java 21 and DynamoDB Local
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Mercadolibre-Challenge
+    services:
+      dynamodb:
+        image: amazon/dynamodb-local:2.5.4
+        ports:
+          - 8000:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify contract, concurrency and persistence
+        env:
+          DYNAMO_LOCAL_TESTS: 'true'
+        run: ./mvnw -B clean verify
+      - name: Confirm that integration tests ran
+        run: |
+          python3 - <<'CHECK'
+          from xml.etree import ElementTree
+          suite = ElementTree.parse('target/surefire-reports/TEST-ar.leandro.patterns.DynamoStoreTest.xml').getroot()
+          assert int(suite.get("tests")) > int(suite.get("skipped"))
+          CHECK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            Mercadolibre-Challenge/target/surefire-reports/
+            Mercadolibre-Challenge/target/site/jacoco/
